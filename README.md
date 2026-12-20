@@ -119,7 +119,15 @@ VITE_API_URL=http://localhost:4000/api
 
 ---
 
-## 6. Para subir a GitHub
+## 6. Publicar en Vercel
+
+1. En <https://vercel.com/new> importá este repo (Vercel detecta Vite solo).
+2. En *Environment Variables* cargá `VITE_API_URL` = la URL del backend en Vercel **terminada en `/api`** (ej: `https://ticketya-backend.vercel.app/api`).
+3. Deploy. El archivo `vercel.json` hace que las rutas de React Router no den 404 al recargar.
+4. Si cambiás `VITE_API_URL`, hay que **redesplegar**, porque Vite guarda ese valor al compilar.
+5. Después cargá la URL del frontend como `CLIENT_URL` en el backend.
+
+## 7. Para subir a GitHub
 
 - No subas el archivo `.env` (ya está en `.gitignore`).
 - Antes de hacer commit, revisá con qué nombre y email vas a firmar: `git config user.name` y `git config user.email`.
