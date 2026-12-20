@@ -1,0 +1,92 @@
+/* Estilos propios (se suman a Bootstrap). Colores tomados del diseno de Cine Rivoli */
+:root {
+  --bordo: #5a0f20;
+  --bordo-oscuro: #2b0a10;
+  --amarillo: #f2b134;
+  --crema: #f7efe2;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--crema);
+  min-height: 100vh;
+  background: repeating-linear-gradient(90deg, #4a0d1a 0, #4a0d1a 32px, #2b0a10 32px, #2b0a10 64px);
+}
+
+.contenedor {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+/* Cabecera */
+.subtitulo-marca { color: var(--crema); opacity: 0.8; font-size: 0.95rem; }
+.marca { font-family: "Bebas Neue", sans-serif; color: var(--amarillo); font-size: 4rem; line-height: 0.9; margin: 0; }
+.titulo-seccion { font-family: "Bebas Neue", sans-serif; font-size: 2rem; letter-spacing: 1px; }
+.texto-suave { opacity: 0.75; }
+
+/* Stepper */
+.paso { border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; padding: 4px 14px; font-size: 0.85rem; }
+.paso.activo { background: var(--amarillo); color: var(--bordo-oscuro); border-color: var(--amarillo); font-weight: 600; }
+.paso.hecho { background: rgba(242, 177, 52, 0.25); }
+
+/* Paneles */
+.panel { background: var(--bordo); border-radius: 18px; padding: 24px; }
+.panel .resumen, .panel .guia { color: inherit; }
+.panel .resumen { background: var(--crema); color: #2b0a10; border-radius: 12px; padding: 16px; }
+.panel .resumen .texto-suave { color: #2b0a10; }
+.guia { background: rgba(0, 0, 0, 0.25); border-radius: 12px; padding: 16px 16px 16px 36px; margin-top: 8px; }
+
+.barra-continuar {
+  background: var(--crema);
+  color: #2b0a10;
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Tarjetas de pelicula */
+.tarjeta-pelicula { width: 100%; padding: 0; border: 3px solid transparent; border-radius: 16px; overflow: hidden; background: var(--bordo-oscuro); color: var(--crema); text-align: left; }
+.tarjeta-pelicula.elegida { border-color: var(--amarillo); }
+/* Portada: proporcion fija 3:4. La imagen se recorta para llenar el espacio sin deformarse */
+.portada { position: relative; aspect-ratio: 3 / 4; padding: 14px; display: flex; align-items: flex-end; overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat; }
+.portada.con-imagen { color: #fff !important; }
+/* degradado oscuro abajo para que el titulo se lea sobre cualquier imagen */
+.portada.con-imagen::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 70%); }
+.titulo-peli { position: relative; font-family: "Bebas Neue", sans-serif; font-size: 2rem; line-height: 0.95; text-transform: uppercase; overflow-wrap: anywhere; }
+.portada.con-imagen .titulo-peli { text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); }
+.etiqueta-clasif { position: absolute; z-index: 1; top: 12px; left: 12px; background: var(--crema); color: #2b0a10; font-size: 0.75rem; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+.pie-peli { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 0.85rem; }
+
+/* Sala de butacas */
+.pantalla { background: linear-gradient(#f7efe2, transparent); color: #2b0a10; text-align: center; font-size: 0.75rem; letter-spacing: 6px; padding: 6px; border-radius: 40px 40px 0 0; margin: 16px auto 20px; max-width: 520px; }
+.sala { display: flex; flex-direction: column; align-items: center; gap: 6px; overflow-x: auto; }
+.fila-sala { display: flex; gap: 6px; align-items: center; }
+.letra-fila { width: 20px; text-align: center; opacity: 0.7; }
+.butaca { width: 32px; height: 32px; border-radius: 8px 8px 4px 4px; border: none; font-size: 0.7rem; font-weight: 600; padding: 0; display: inline-block; }
+.butaca.libre { background: var(--crema); color: #2b0a10; }
+.butaca.libre:hover { background: var(--amarillo); }
+.butaca.seleccionada { background: #2e9e5b; color: white; }
+.butaca.en-espera { background: #e8862c; color: white; cursor: not-allowed; }
+.butaca.vendida { background: #6b6b6b; color: #aaa; cursor: not-allowed; }
+.leyenda { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; font-size: 0.85rem; }
+.leyenda span { display: flex; align-items: center; gap: 6px; }
+.leyenda .butaca { width: 18px; height: 18px; }
+
+/* Imagenes en detalle y admin */
+.poster-detalle { width: 130px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; flex-shrink: 0; }
+.miniatura-previa { width: 90px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; }
+.miniatura-tabla { width: 40px; aspect-ratio: 3 / 4; border-radius: 6px; background-size: cover; background-position: center; }
+
+/* 404 */
+.numero-404 { font-family: "Bebas Neue", sans-serif; font-size: 8rem; color: var(--amarillo); line-height: 1; }
+
+@media (max-width: 576px) {
+  .marca { font-size: 3rem; }
+  .butaca { width: 26px; height: 26px; }
+  .titulo-peli { font-size: 1.5rem; }
+  .poster-detalle { width: 90px; }
+}
